@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Shonxmod ওনার প্যানেল</title>
+<style>body{margin:0;font-family:"Hind Siliguri",sans-serif;background:#faf7f2;color:#222}header{background:#561429;color:#fff;padding:14px;font-size:20px;font-weight:700}nav{display:flex;overflow:auto;gap:6px;padding:8px;background:#fff;position:sticky;top:0}main{padding:10px;max-width:700px;margin:auto}button,input,select,textarea{font:inherit;padding:10px;border-radius:10px;border:1px solid #d9cdb4;box-sizing:border-box;background:#fff;color:#222}button{background:#7a1f3d;color:#fff;border-color:#c9a24b;white-space:nowrap}input,select,textarea{width:100%;margin:4px 0}nav button{background:#fff;color:#561429}nav .on{background:#7a1f3d;color:#fff}.c{background:#fff;border:1px solid #e6dcc7;border-radius:14px;padding:12px;margin:8px 0;overflow-wrap:anywhere;white-space:pre-wrap}.c button{margin:4px 4px 0 0}img{max-width:120px;display:block;border-radius:8px}</style></head><body>
+<header>Shonxmod ওনার প্যানেল</header><nav></nav><main></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const CAT={"names": {"Nagad": "Nagad Unlimited", "bKash": "bKash Unlimited", "GP": "গ্রামীণ সিম", "Banglalink": "বাংলালিংক সিম", "RobiAirtel": "রবি সার্কেল সিম", "FreshGP": "ফ্রেশ গ্রামীণ সিম", "FreshBL": "ফ্রেশ বাংলালিংক সিম", "FreshRobi": "ফ্রেশ রবি সার্কেল সিম", "BKPin": "bKash PIN Reset", "BKInfo": "bKash Number to bKash Info", "BKKyc": "bKash KYC", "NGPin": "Nagad PIN Reset", "NGInfo": "Nagad Number to Nagad Info", "NGKyc": "Nagad KYC"}, "list": [{"id": 1, "n": "Nagad Unlimited", "p": 510, "o": 510, "d": "নগদ ওটিপি ম্যানুয়ালি টাইপ অ্যাপ। সিম অন্য ফোনে রেখেও লগইন করার সুবিধা। বিস্তারিত জানতে ইনবক্সে যোগাযোগ করুন।", "cat": "Nagad"}, {"id": 2, "n": "bKash Unlimited", "p": 1050, "o": 1050, "d": "ম্যানুয়ালি ওটিপি টাইপ অ্যাপ। সিম বাটন ফোনে রেখেও লগইন করতে পারবেন। বাংলাদেশের বাইরে থেকেও ভিপিএন ব্যবহার করে চালানো যাবে।", "cat": "bKash"}, {"id": 3, "n": "গ্রামীণ সিম", "p": 1200, "o": 1450, "d": "বিকাশ ও নগদ অ্যাক্টিভ গ্রামীণ সিম, কেওয়াইসি করানো আছে। সিম নিয়ে সরাসরি কাজ শুরু করতে পারবেন। সারা বাংলাদেশে হোম ডেলিভারি।", "cat": "GP"}, {"id": 4, "n": "বাংলালিংক সিম", "p": 1200, "o": 1450, "d": "বিকাশ ও নগদ অ্যাক্টিভ বাংলালিংক সিম, কেওয়াইসি করানো আছে। সিম নিয়ে সরাসরি কাজ শুরু করতে পারবেন। সারা বাংলাদেশে হোম ডেলিভারি।", "cat": "Banglalink"}, {"id": 5, "n": "রবি সার্কেল সিম", "p": 1200, "o": 1450, "d": "বিকাশ ও নগদ অ্যাক্টিভ রবি সার্কেল সিম, কেওয়াইসি করানো আছে। সিম নিয়ে সরাসরি কাজ শুরু করতে পারবেন। সারা বাংলাদেশে হোম ডেলিভারি।", "cat": "RobiAirtel"}, {"id": 6, "n": "ফ্রেশ গ্রামীণ সিম", "p": 199, "o": 299, "d": "নতুন ফ্রেশ গ্রামীণ সিম। প্রতি পিস ১৯৯ টাকা। সারা বাংলাদেশে হোম ডেলিভারি।", "cat": "FreshGP"}, {"id": 7, "n": "ফ্রেশ বাংলালিংক সিম", "p": 199, "o": 299, "d": "নতুন ফ্রেশ বাংলালিংক সিম। প্রতি পিস ১৯৯ টাকা। সারা বাংলাদেশে হোম ডেলিভারি।", "cat": "FreshBL"}, {"id": 8, "n": "ফ্রেশ রবি সার্কেল সিম", "p": 199, "o": 299, "d": "নতুন ফ্রেশ রবি সার্কেল সিম। প্রতি পিস ১৯৯ টাকা। সারা বাংলাদেশে হোম ডেলিভারি।", "cat": "FreshRobi"}, {"id": 9, "n": "bKash PIN Reset", "p": 310, "o": 310, "d": "bKash PIN Reset সার্ভিস। পিন রিসেট করতে নিচের ডকুমেন্টগুলো প্রয়োজন হবে।", "cat": "BKPin"}, {"id": 10, "n": "bKash Number to bKash Info", "p": 400, "o": 400, "d": "bKash নাম্বার থেকে bKash ইনফো সার্ভিস। তথ্য বের করতে নিচের তথ্যগুলো প্রয়োজন হবে।", "cat": "BKInfo"}, {"id": 11, "n": "bKash KYC", "p": 700, "o": 700, "d": "bKash KYC সার্ভিস। KYC করতে নিচের ডকুমেন্ট ও তথ্যগুলো প্রয়োজন হবে।", "cat": "BKKyc"}, {"id": 12, "n": "Nagad PIN Reset", "p": 310, "o": 310, "d": "Nagad PIN Reset সার্ভিস। পিন রিসেট করতে নিচের ডকুমেন্টগুলো প্রয়োজন হবে।", "cat": "NGPin"}, {"id": 13, "n": "Nagad Number to Nagad Info", "p": 400, "o": 400, "d": "Nagad নাম্বার থেকে Nagad ইনফো সার্ভিস। তথ্য বের করতে নিচের তথ্যগুলো প্রয়োজন হবে।", "cat": "NGInfo"}, {"id": 14, "n": "Nagad KYC", "p": 700, "o": 700, "d": "Nagad KYC সার্ভিস। KYC করতে নিচের ডকুমেন্ট ও তথ্যগুলো প্রয়োজন হবে।", "cat": "NGKyc"}]},db=supabase.createClient("https://csuoddkumijwwaoevqbm.supabase.co","sb_publishable_0D33FZW4uTzOAv6nmKaKsA_6Q7Q_kEC");
+const M=document.querySelector("main"),N=document.querySelector("nav"),$=i=>document.getElementById(i),v=i=>$(i).value.trim();
+const esc=a=>String(a??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let me,cfg={},tab="orders";
+const ok=r=>{if(r.error){alert("সমস্যা: "+r.error.message);throw r.error}return r.data};
+const btn=(el,label,fn)=>{const b=document.createElement("button");b.textContent=label;b.onclick=async()=>{b.disabled=true;try{await fn()}finally{b.disabled=false}};el.append(b);return b};
+const card=(html)=>{const d=document.createElement("div");d.className="c";d.innerHTML=html;M.append(d);return d};
+const load=async()=>cfg=ok(await db.from("site_settings").select("data").eq("id",1).maybeSingle())?.data||{};
+const save=async patch=>{await load();cfg={...cfg,...patch(cfg)};ok(await db.from("site_settings").upsert({id:1,data:cfg}));alert("সেভ হয়েছে")};
+async function upload(id){const f=$(id).files[0];if(!f)return"";const path=Date.now()+"-"+f.name.replace(/[^\w.]/g,"");ok(await db.storage.from("site").upload(path,f));return db.storage.from("site").getPublicUrl(path).data.publicUrl}
+const T={
+async orders(){
+  const S={pending:"পেন্ডিং",processing:"প্রোসেসিং",delivered:"কমপ্লিট",rejected:"বাতিল"};
+  ok(await db.from("shop_orders").select("*").order("id",{ascending:false}).limit(100)).forEach(o=>{
+    const d=card(`<b>${esc(o.order_no)}</b> · ${S[o.status]||esc(o.status)}\n৳${esc(o.total)} · ${esc(o.method)} ${esc(o.trx_id)}\nIP: ${esc(o.ip||"—")}\n${esc(o.details)}\n`);
+    Object.entries(S).forEach(([k,l])=>btn(d,l,async()=>{ok(await db.from("shop_orders").update({status:k}).eq("id",o.id));draw()}));
+    if(o.ip)btn(d,"IP ব্লক",()=>block(o.ip));
+  });
+},
+async products(){
+  await load();
+  const s=card('<select id="cat"></select>');Object.entries(CAT.names).forEach(([k,n])=>$("cat").add(new Option(n,k)));
+  const box=document.createElement("div");M.append(box);
+  const show=()=>{box.innerHTML="";const c=v("cat");
+    [...CAT.list,...(cfg.added||[])].filter(p=>p.cat===c).concat({id:"new"}).forEach(p=>{
+      const o=(cfg.products||{})[p.id]||{},k="x"+p.id,d=document.createElement("div");d.className="c";
+      d.innerHTML=`<b>${p.id==="new"?"➕ এই ক্যাটাগরিতে নতুন পণ্য":esc(p.n)}</b><input id="${k}n" placeholder="নাম" value="${esc(o.n||p.n)}"><input id="${k}p" type="number" placeholder="দাম" value="${esc(o.p||p.p)}"><input id="${k}o" type="number" placeholder="আগের দাম" value="${esc(o.o||p.o)}"><textarea id="${k}d" placeholder="বিবরণ">${esc(o.d||p.d)}</textarea><input id="${k}i" type="file" accept="image/*"><label><input type="checkbox" style="width:auto" id="${k}h" ${o.hide?"checked":""}> লুকান</label>\n`;
+      box.append(d);
+      btn(d,"সেভ",async()=>{
+        const x={n:v(k+"n"),p:+v(k+"p"),o:+v(k+"o")||"",d:v(k+"d")},img=await upload(k+"i");
+        if(!x.n||!(x.p>0))return alert("নাম ও দাম দিন");
+        await save(f=>p.id==="new"?{added:[...(f.added||[]),{...x,id:Date.now(),cat:c,img}]}:{products:{...f.products,[p.id]:{...x,img:img||(f.products||{})[p.id]?.img||"",hide:$(k+"h").checked}}});draw();
+      });
+    })};
+  $("cat").value=T.cat||Object.keys(CAT.names)[0];$("cat").onchange=()=>{T.cat=v("cat");show()};show();
+},
+async site(){
+  await load();
+  const F={name:"দোকানের নাম",whatsapp:"হোয়াটসঅ্যাপ (880 সহ)",topbar:"চলন্ত বার্তা",noticeTitle:"নোটিশ শিরোনাম",noticeText:"নোটিশের লেখা"};
+  const d=card(Object.entries(F).map(([k,l])=>`${l}<input id="s_${k}" value="${esc(cfg[k])}">`).join("")+'লোগো<input type="file" id="logo" accept="image/*">'+[0,1,2].map(i=>`ব্যানার ${i+1}<input type="file" id="ban${i}" accept="image/*">`).join(""));
+  btn(d,"সেভ করুন",async()=>{const logo=await upload("logo"),b=[...(cfg.banners||[])];for(let i=0;i<3;i++)b[i]=await upload("ban"+i)||b[i]||"";
+    await save(f=>({...Object.fromEntries(Object.keys(F).map(k=>[k,v("s_"+k)])),logo:logo||f.logo||"",banners:b}))});
+},
+async users(){
+  ok(await db.from("profiles").select("*").limit(500)).forEach(u=>{
+    const d=card(`<b>${esc(u.full_name)}</b> ${esc(u.phone)}\nব্যালেন্স ৳${esc(u.balance)} · ${esc(u.role||"কাস্টমার")}${u.blocked?" · ব্লকড":""}\n`);
+    btn(d,u.blocked?"আনব্লক":"ব্লক",async()=>{ok(await db.rpc("shx_block_user",{uid:u.id,b:!u.blocked}));draw()});
+    if(me.role==="owner"&&u.id!==me.id)[["admin","এডমিন করুন"],["developer","ডেভেলপার করুন"],["","পদ সরান"]].forEach(([r,l])=>btn(d,l,async()=>{if(confirm(l+"?")){ok(await db.rpc("shx_set_role",{uid:u.id,r}));draw()}}));
+  });
+},
+async money(){
+  const list=ok(await db.from("topups").select("*").eq("status","pending").order("id"));if(!list.length)card("কোনো রিকোয়েস্ট নেই।");
+  list.forEach(t=>{const d=card(`৳${esc(t.amount)} · ${esc(t.method)} ${esc(t.sender)}\nTrxID: ${esc(t.trx_id)}\n`);
+    [["অনুমোদন",true],["বাতিল",false]].forEach(([l,y])=>btn(d,l,async()=>{if(confirm(l+"?")){ok(await db.rpc("review_topup",{tid:t.id,ok:y}));draw()}}))});
+},
+async ips(){
+  const d=card('<input id="ip" placeholder="IP অ্যাড্রেস">');btn(d,"ব্লক করুন",()=>block(v("ip")));
+  ok(await db.from("blocked_ips").select("*")).forEach(r=>btn(card(esc(r.ip)+"\n"),"আনব্লক",async()=>{ok(await db.from("blocked_ips").delete().eq("ip",r.ip));draw()}));
+}};
+async function block(ip){if(ip&&confirm(ip+" ব্লক করবেন?")){ok(await db.from("blocked_ips").upsert({ip}));draw()}}
+function draw(){M.innerHTML="";[...N.children].forEach(b=>b.className=b.dataset.t===tab?"on":"");T[tab]()}
+async function start(){
+  const {data:{session}}=await db.auth.getSession();
+  me=session&&(await db.from("profiles").select("*").eq("id",session.user.id).single()).data;
+  if(!me?.is_admin){M.innerHTML='<input id="ph" placeholder="মোবাইল নাম্বার" inputmode="numeric"><input id="pw" type="password" placeholder="পাসওয়ার্ড">';
+    btn(M,"লগ ইন",async()=>{ok(await db.auth.signInWithPassword({email:v("ph")+"@shonxmod.shop",password:v("pw")}));start()});if(session){M.append(" এই অ্যাকাউন্টের অনুমতি নেই।");await db.auth.signOut()}return}
+  N.innerHTML="";Object.entries({orders:"অর্ডার",products:"পণ্য",site:"সাইট",users:"ইউজার",money:"ব্যালেন্স",ips:"IP ব্লক"}).forEach(([k,l])=>btn(N,l,async()=>{tab=k;draw()}).dataset.t=k);
+  btn(N,"লগ আউট",async()=>{await db.auth.signOut();location.reload()});draw();
+}
+start();
+</script></body></html>
